@@ -1,0 +1,4 @@
+start,end,label,source_subtype,speaker,confidence,note
+0.0,8.2,narrator,none,SPEAKER_00,1.0,manual narrator
+8.2,20.5,source,source_speech,SPEAKER_01,1.0,manual source speech
+20.5,25.0,mixed,source_unknown,,0.5,overlap or uncertain

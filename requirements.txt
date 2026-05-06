@@ -1,0 +1,26 @@
+# Compatibility install entry for users who prefer requirements files.
+# For development and optional features, prefer:
+#   pip install -e .
+#   pip install -e ".[ui]"
+#   pip install -e ".[ui,diarization]"
+#   pip install -e ".[dev]"
+#
+# pyproject.toml is the source of truth for package metadata and extras.
+numpy>=1.24
+soundfile>=0.12
+pyloudnorm>=0.1.1
+python-dotenv>=1.0
+pandas>=1.5
+
+# Common local UI/dev conveniences:
+matplotlib>=3.7
+gradio>=4.0
+pytest>=7.4
+
+# Optional heavy dependencies. Install only when needed or via pyproject extras:
+# silero-vad>=5.0
+# torch>=2.0
+# pyannote.audio>=3.1
+# inaSpeechSegmenter>=0.8
+# whisperx>=3.1
+# demucs>=4.0

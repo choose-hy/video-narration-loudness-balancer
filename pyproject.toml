@@ -1,0 +1,93 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "video-narration-loudness-balancer"
+version = "0.1.0a1"
+description = "Local category-level loudness balancing for narration and source-video audio."
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+license = {text = "MIT"}
+authors = [{name = "video-narration-loudness-balancer contributors"}]
+keywords = ["audio", "loudness", "LUFS", "video", "narration", "ffmpeg"]
+dependencies = [
+  "numpy>=1.24",
+  "soundfile>=0.12",
+  "pyloudnorm>=0.1.1",
+  "python-dotenv>=1.0",
+  "pandas>=1.5",
+]
+
+[project.urls]
+Homepage = "https://github.com/choose-hy/video-narration-loudness-balancer"
+Repository = "https://github.com/choose-hy/video-narration-loudness-balancer"
+Issues = "https://github.com/choose-hy/video-narration-loudness-balancer/issues"
+Documentation = "https://github.com/choose-hy/video-narration-loudness-balancer#readme"
+
+[project.optional-dependencies]
+ui = ["gradio>=4.0", "matplotlib>=3.7"]
+diarization = ["pyannote.audio>=3.1", "huggingface_hub>=0.20"]
+vad = ["silero-vad>=5.0", "torch>=2.0"]
+speechseg = ["inaSpeechSegmenter>=0.8"]
+asr = ["whisperx>=3.1"]
+separation = ["demucs>=4.0"]
+benchmark = ["pyannote.metrics>=3.2", "scikit-learn>=1.3", "pandas>=1.5"]
+dev = ["pytest>=7.4", "ruff>=0.8", "mypy>=1.8", "pre-commit>=3.6", "build>=1.0", "twine>=5.0"]
+all = [
+  "gradio>=4.0",
+  "matplotlib>=3.7",
+  "pyannote.audio>=3.1",
+  "huggingface_hub>=0.20",
+  "silero-vad>=5.0",
+  "torch>=2.0",
+  "inaSpeechSegmenter>=0.8",
+  "whisperx>=3.1",
+  "demucs>=4.0",
+  "pyannote.metrics>=3.2",
+  "scikit-learn>=1.3",
+]
+
+[project.scripts]
+vnlb = "vnlb.cli:main"
+vnlb-ui = "vnlb.app:main"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["vnlb*"]
+
+[tool.setuptools.package-data]
+vnlb = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+  "unit: fast unit tests",
+  "integration: local integration tests",
+  "requires_ffmpeg: tests requiring ffmpeg and ffprobe on PATH",
+  "requires_pyannote: tests requiring pyannote.audio models or token",
+  "slow: slow tests",
+]
+filterwarnings = [
+  "ignore::DeprecationWarning:pyloudnorm.*",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+exclude = ["outputs", "pytest-cache-files-*"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true
+warn_unused_ignores = false
+warn_return_any = false
+strict_optional = true
+exclude = ["outputs", "pytest-cache-files-*"]

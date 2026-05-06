@@ -1,0 +1,14 @@
+include README.md
+include LICENSE
+include THIRD_PARTY_NOTICES.md
+include CITATION.md
+include CITATION.cff
+include SECURITY.md
+include CONTRIBUTING.md
+include .env.example
+include requirements.txt
+recursive-include examples *.md *.csv
+recursive-include docs *.md *.png
+recursive-include tests *.py
+recursive-exclude outputs *
+recursive-exclude pytest-cache-files-* *
