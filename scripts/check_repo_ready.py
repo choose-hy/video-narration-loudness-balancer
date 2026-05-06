@@ -59,9 +59,15 @@ def _tracked_file_checks() -> list[tuple[str, str]]:
     if tracked is None:
         return [("WARN", "git ls-files unavailable; skipping tracked-file checks")]
     results: list[tuple[str, str]] = []
-    env_tracked = [path for path in tracked if Path(path).name == ".env" or path.startswith(".env.")]
+    env_tracked = [
+        path for path in tracked if path != ".env.example" and (Path(path).name == ".env" or path.startswith(".env."))
+    ]
     media_tracked = [path for path in tracked if Path(path).suffix.lower() in MEDIA_SUFFIXES]
-    outputs_tracked = [path for path in tracked if path == "outputs" or path.startswith("outputs/")]
+    outputs_tracked = [
+        path
+        for path in tracked
+        if path not in {"outputs/.gitkeep"} and (path == "outputs" or path.startswith("outputs/"))
+    ]
     synthetic_generated_tracked = [
         path
         for path in tracked
