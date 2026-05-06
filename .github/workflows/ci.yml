@@ -70,7 +70,7 @@ jobs:
           vnlb process examples/synthetic/demo.wav --mode narrator_reference --output-dir outputs/ci_smoke
           test -f outputs/ci_smoke/report.json
           test -f outputs/ci_smoke/timeline.csv
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: ci-smoke-artifacts
